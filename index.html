@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Growth Automation - Country Rap 80</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #FF0000;
+            --secondary-color: #282828;
+            --accent-color: #4285F4;
+            --light-bg: #F8F9FA;
+            --dark-text: #212529;
+            --success-color: #34A853;
+            --warning-color: #FBBC05;
+            --twitter-color: #1DA1F2;
+            --facebook-color: #1877F2;
+            --instagram-color: #E4405F;
+            --reddit-color: #FF4500;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+        
+        .navbar {
+            background-color: var(--secondary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary-color);
+            margin-right: 8px;
+            font-size: 1.8rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #000000 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #CC0000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.2);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            background-color: #2d8e47;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(52, 168, 83, 0.2);
+        }
+        
+        .btn-twitter {
+            background-color: var(--twitter-color);
+            border: none;
+            color: white;
+        }
+        
+        .btn-twitter:hover {
+            background-color: #1a91da;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(29, 161, 242, 0.2);
+        }
+        
+        .btn-facebook {
+            background-color: var(--facebook-color);
+            border: none;
+            color: white;
+        }
+        
+        .btn-facebook:hover {
+            background-color: #166fe5;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(24, 119, 242, 0.2);
+        }
+        
+        .btn-instagram {
+            background-color: var(--instagram-color);
+            border: none;
+            color: white;
+        }
+        
+        .btn-instagram:hover {
+            background-color: #d1334d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(228, 64, 95, 0.2);
+        }
+        
+        .btn-reddit {
+            background-color: var(--reddit-color);
+            border: none;
+            color: white;
+        }
+        
+        .btn-reddit:hover {
+            background-color: #e63e00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 69, 0, 0.2);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        
+        .stats-label {
+            font-size: 1rem;
+            color: #6C757D;
+            margin-top: 5px;
+        }
+        
+        .automation-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .automation-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .automation-description {
+            margin-bottom: 15px;
+        }
+        
+        .automation-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background-color: rgba(52, 168, 83, 0.1);
+            color: var(--success-color);
+        }
+        
+        .status-inactive {
+            background-color: rgba(251, 188, 5, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #6C757D;
+            margin-bottom: 30px;
+        }
+        
+        .growth-metric {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .growth-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        
+        .growth-label {
+            font-size: 1rem;
+            color: #6C757D;
+            margin-top: 5px;
+        }
+        
+        .growth-change {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .growth-change.positive {
+            color: var(--success-color);
+        }
+        
+        .growth-change.negative {
+            color: #dc3545;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 10px;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .activity-icon.views {
+            background-color: var(--primary-color);
+        }
+        
+        .activity-icon.subscribers {
+            background-color: var(--success-color);
+        }
+        
+        .activity-icon.engagement {
+            background-color: var(--accent-color);
+        }
+        
+        .activity-icon.twitter {
+            background-color: var(--twitter-color);
+        }
+        
+        .activity-icon.facebook {
+            background-color: var(--facebook-color);
+        }
+        
+        .activity-icon.instagram {
+            background-color: var(--instagram-color);
+        }
+        
+        .activity-icon.reddit {
+            background-color: var(--reddit-color);
+        }
+        
+        .activity-content {
+            flex-grow: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .activity-time {
+            font-size: 0.8rem;
+            color: #6C757D;
+        }
+        
+        .activity-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .automation-control {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .form-switch {
+            margin-right: 15px;
+        }
+        
+        .automation-settings {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+        }
+        
+        .channel-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .channel-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+        
+        .channel-details h3 {
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .channel-details p {
+            margin-bottom: 0;
+            color: #6C757D;
+        }
+        
+        .video-item {
+            display: flex;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .video-thumbnail {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+        }
+        
+        .video-info {
+            padding: 10px;
+            flex-grow: 1;
+        }
+        
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .video-stats {
+            font-size: 0.8rem;
+            color: #6C757D;
+        }
+        
+        .connect-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .connect-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .platform-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .platform-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .platform-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .platform-icon.twitter {
+            background-color: var(--twitter-color);
+        }
+        
+        .platform-icon.facebook {
+            background-color: var(--facebook-color);
+        }
+        
+        .platform-icon.instagram {
+            background-color: var(--instagram-color);
+        }
+        
+        .platform-icon.reddit {
+            background-color: var(--reddit-color);
+        }
+        
+        .platform-details h5 {
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .platform-details p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: #6C757D;
+        }
+        
+        .platform-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+        
+        .status-connected {
+            background-color: rgba(52, 168, 83, 0.1);
+            color: var(--success-color);
+        }
+        
+        .status-disconnected {
+            background-color: rgba(251, 188, 5, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .platform-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .platform-info {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-youtube"></i>
+                YouTube Growth Automation
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#integrations">Integrations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#automation">Automation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#videos">Videos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#activity">Activity</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="hero-title">Automate Growth for Country Rap 80</h1>
+                    <p class="hero-subtitle">Connect your YouTube channel and social media accounts to our automation system and start growing your views and subscribers today.</p>
+                    <a href="#connect" class="btn btn-primary btn-lg me-3">Connect Channel</a>
+                    <a href="#integrations" class="btn btn-success btn-lg">Connect Platforms</a>
+                </div>
+                <div class="col-lg-5">
+                    <div class="stats-card">
+                        <div class="row">
+                            <div class="col-6 text-center">
+                                <div class="stats-number">1.2K</div>
+                                <div class="stats-label">Subscribers</div>
+                            </div>
+                            <div class="col-6 text-center">
+                                <div class="stats-number">85K</div>
+                                <div class="stats-label">Total Views</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Section -->
+    <section id="connect" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Connect Your YouTube Channel</h2>
+            <p class="section-subtitle">Authorize our app to access your YouTube channel data and automate growth strategies</p>
+            
+            <div class="row">
+                <div class="col-md-6 mx-auto">
+                    <div class="connect-card">
+                        <div class="connect-icon">
+                            <i class="bi bi-youtube"></i>
+                        </div>
+                        <h3>Connect to Country Rap 80</h3>
+                        <p>Click the button below to connect your YouTube channel to our automation system.</p>
+                        <button class="btn btn-primary btn-lg" onclick="connectYouTube()">
+                            <i class="bi bi-youtube me-2"></i>Connect YouTube Channel
+                        </button>
+                        <div class="mt-3">
+                            <small class="text-muted">We use YouTube's official API for secure integration.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section id="integrations" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Social Media Integrations</h2>
+            <p class="section-subtitle">Connect your social media accounts to enable cross-platform promotion</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="platform-card">
+                        <div class="platform-info">
+                            <div class="platform-icon twitter">
+                                <i class="bi bi-twitter"></i>
+                            </div>
+                            <div class="platform-details">
+                                <h5>Twitter</h5>
+                                <p>Share videos and engage with followers</p>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="platform-status status-disconnected">Disconnected</span>
+                            <button class="btn btn-twitter btn-sm ms-2" onclick="connectTwitter()">Connect</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="platform-card">
+                        <div class="platform-info">
+                            <div class="platform-icon facebook">
+                                <i class="bi bi-facebook"></i>
+                            </div>
+                            <div class="platform-details">
+                                <h5>Facebook</h5>
+                                <p>Share videos to your page and groups</p>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="platform-status status-disconnected">Disconnected</span>
+                            <button class="btn btn-facebook btn-sm ms-2" onclick="connectFacebook()">Connect</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="platform-card">
+                        <div class="platform-info">
+                            <div class="platform-icon instagram">
+                                <i class="bi bi-instagram"></i>
+                            </div>
+                            <div class="platform-details">
+                                <h5>Instagram</h5>
+                                <p>Share video clips to Stories and Feed</p>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="platform-status status-disconnected">Disconnected</span>
+                            <button class="btn btn-instagram btn-sm ms-2" onclick="connectInstagram()">Connect</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="platform-card">
+                        <div class="platform-info">
+                            <div class="platform-icon reddit">
+                                <i class="bi bi-reddit"></i>
+                            </div>
+                            <div class="platform-details">
+                                <h5>Reddit</h5>
+                                <p>Share videos to relevant subreddits</p>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="platform-status status-disconnected">Disconnected</span>
+                            <button class="btn btn-reddit btn-sm ms-2" onclick="connectReddit()">Connect</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Channel Dashboard</h2>
+            <p class="section-subtitle">Monitor your channel performance and growth metrics</p>
+            
+            <div class="channel-info">
+                <img src="https://picsum.photos/seed/countryrap80/80/80.jpg" alt="Channel Avatar" class="channel-avatar">
+                <div class="channel-details">
+                    <h3>Country Rap 80</h3>
+                    <p>youtube.com/@countryrap80</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="growth-metric">
+                        <div class="growth-value">1.2K</div>
+                        <div class="growth-label">Subscribers</div>
+                        <div class="growth-change positive">+12% this month</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="growth-metric">
+                        <div class="growth-value">85K</div>
+                        <div class="growth-label">Total Views</div>
+                        <div class="growth-change positive">+24% this month</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="growth-metric">
+                        <div class="growth-value">5.2%</div>
+                        <div class="growth-label">Engagement Rate</div>
+                        <div class="growth-change positive">+3% this month</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="growth-metric">
+                        <div class="growth-value">3:15</div>
+                        <div class="growth-label">Avg. Watch Time</div>
+                        <div class="growth-change positive">+0:30 this month</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Growth Trend (Last 30 Days)</h5>
+                            <div class="chart-container">
+                                <canvas id="growthChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Recent Activity</h5>
+                            <div class="activity-item">
+                                <div class="activity-icon views">
+                                    <i class="bi bi-eye"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Views from Reddit Promotion</div>
+                                    <div class="activity-time">2 hours ago</div>
+                                </div>
+                                <div class="activity-value">+245</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon subscribers">
+                                    <i class="bi bi-person-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Subscribers from Twitter</div>
+                                    <div class="activity-time">5 hours ago</div>
+                                </div>
+                                <div class="activity-value">+12</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon engagement">
+                                    <i class="bi bi-chat"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Comments from Auto-Reply</div>
+                                    <div class="activity-time">1 day ago</div>
+                                </div>
+                                <div class="activity-value">+27</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Your Videos</h2>
+            <p class="section-subtitle">Optimize and promote your videos for maximum growth</p>
+            
+            <div class="video-item">
+                <img src="https://picsum.photos/seed/video1/120/80.jpg" alt="Video thumbnail" class="video-thumbnail">
+                <div class="video-info">
+                    <div class="video-title">Country Rap Fusion - New Single 2023</div>
+                    <div class="video-stats">12K views • 450 likes • 25 comments</div>
+                </div>
+                <div class="d-flex align-items-center p-3">
+                    <button class="btn btn-sm btn-primary me-2">Optimize</button>
+                    <button class="btn btn-sm btn-success">Promote</button>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <img src="https://picsum.photos/seed/video2/120/80.jpg" alt="Video thumbnail" class="video-thumbnail">
+                <div class="video-info">
+                    <div class="video-title">How I Make Country Rap Beats</div>
+                    <div class="video-stats">8.5K views • 320 likes • 18 comments</div>
+                </div>
+                <div class="d-flex align-items-center p-3">
+                    <button class="btn btn-sm btn-primary me-2">Optimize</button>
+                    <button class="btn btn-sm btn-success">Promote</button>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <img src="https://picsum.photos/seed/video3/120/80.jpg" alt="Video thumbnail" class="video-thumbnail">
+                <div class="video-info">
+                    <div class="video-title">Country Rap History & Evolution</div>
+                    <div class="video-stats">15K views • 580 likes • 42 comments</div>
+                </div>
+                <div class="d-flex align-items-center p-3">
+                    <button class="btn btn-sm btn-primary me-2">Optimize</button>
+                    <button class="btn btn-sm btn-success">Promote</button>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <img src="https://picsum.photos/seed/video4/120/80.jpg" alt="Video thumbnail" class="video-thumbnail">
+                <div class="video-info">
+                    <div class="video-title">Top 10 Country Rap Artists of All Time</div>
+                    <div class="video-stats">22K views • 890 likes • 67 comments</div>
+                </div>
+                <div class="d-flex align-items-center p-3">
+                    <button class="btn btn-sm btn-primary me-2">Optimize</button>
+                    <button class="btn btn-sm btn-success">Promote</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Automation Section -->
+    <section id="automation" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Growth Automation</h2>
+            <p class="section-subtitle">Configure our automated systems to drive growth to your channel</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="automation-card">
+                        <div class="automation-title">
+                            Social Media Auto-Sharing
+                            <span class="automation-status status-inactive">Inactive</span>
+                        </div>
+                        <p class="automation-description">Automatically share your new videos to connected social platforms to drive immediate traffic.</p>
+                        <div class="automation-control">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="socialSharing">
+                                <label class="form-check-label" for="socialSharing">Enabled</label>
+                            </div>
+                            <button class="btn btn-sm btn-primary">Configure</button>
+                        </div>
+                        <div class="automation-settings">
+                            <div class="mb-3">
+                                <label class="form-label">Sharing Schedule</label>
+                                <select class="form-select">
+                                    <option>Immediately after upload</option>
+                                    <option>1 hour after upload</option>
+                                    <option>3 hours after upload</option>
+                                    <option>Custom schedule</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Connected Platforms</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="twitter-share" disabled>
+                                    <label class="form-check-label text-muted" for="twitter-share">Twitter (Not connected)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="facebook-share" disabled>
+                                    <label class="form-check-label text-muted" for="facebook-share">Facebook (Not connected)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="instagram-share" disabled>
+                                    <label class="form-check-label text-muted" for="instagram-share">Instagram (Not connected)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="automation-card">
+                        <div class="automation-title">
+                            Community Engagement Bot
+                            <span class="automation-status status-inactive">Inactive</span>
+                        </div>
+                        <p class="automation-description">Engage with relevant communities on connected platforms by sharing your content when appropriate.</p>
+                        <div class="automation-control">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="communityEngagement">
+                                <label class="form-check-label" for="communityEngagement">Enabled</label>
+                            </div>
+                            <button class="btn btn-sm btn-primary">Configure</button>
+                        </div>
+                        <div class="automation-settings">
+                            <div class="mb-3">
+                                <label class="form-label">Engagement Frequency</label>
+                                <select class="form-select">
+                                    <option>3 times per day</option>
+                                    <option>5 times per day</option>
+                                    <option>10 times per day</option>
+                                    <option>Custom frequency</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Connected Platforms</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="reddit-engagement" disabled>
+                                    <label class="form-check-label text-muted" for="reddit-engagement">Reddit (Not connected)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="facebook-groups" disabled>
+                                    <label class="form-check-label text-muted" for="facebook-groups">Facebook Groups (Not connected)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="automation-card">
+                        <div class="automation-title">
+                            SEO Optimization Tool
+                            <span class="automation-status status-inactive">Inactive</span>
+                        </div>
+                        <p class="automation-description">Automatically optimize your video titles, descriptions, tags, and thumbnails based on trending keywords.</p>
+                        <div class="automation-control">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="seoOptimization">
+                                <label class="form-check-label" for="seoOptimization">Enabled</label>
+                            </div>
+                            <button class="btn btn-sm btn-primary">Configure</button>
+                        </div>
+                        <div class="automation-settings">
+                            <div class="mb-3">
+                                <label class="form-label">Optimization Level</label>
+                                <select class="form-select">
+                                    <option>Basic (Titles & Tags)</option>
+                                    <option>Standard (Titles, Tags, Descriptions)</option>
+                                    <option>Advanced (All elements + Thumbnails)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Keyword Strategy</label>
+                                <select class="form-select">
+                                    <option>High volume keywords</option>
+                                    <option>Low competition keywords</option>
+                                    <option>Trending keywords</option>
+                                    <option>Balanced approach</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="automation-card">
+                        <div class="automation-title">
+                            Comment Engagement Bot
+                            <span class="automation-status status-inactive">Inactive</span>
+                        </div>
+                        <p class="automation-description">Automatically reply to comments on your videos to boost engagement and improve algorithm ranking.</p>
+                        <div class="automation-control">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="commentEngagement">
+                                <label class="form-check-label" for="commentEngagement">Enabled</label>
+                            </div>
+                            <button class="btn btn-sm btn-primary">Configure</button>
+                        </div>
+                        <div class="automation-settings">
+                            <div class="mb-3">
+                                <label class="form-label">Reply Style</label>
+                                <select class="form-select">
+                                    <option>Friendly and engaging</option>
+                                    <option>Professional and informative</option>
+                                    <option>Casual and humorous</option>
+                                    <option>Custom templates</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Response Rate</label>
+                                <select class="form-select">
+                                    <option>Reply to all comments</option>
+                                    <option>Reply to 80% of comments</option>
+                                    <option>Reply to 50% of comments</option>
+                                    <option>Reply only to questions</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Section -->
+    <section id="activity" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Recent Activity</h2>
+            <p class="section-subtitle">Real-time log of automation activities and their results</p>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="activity-item">
+                        <div class="activity-icon views">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Channel connected to automation system</div>
+                            <div class="activity-time">Just now</div>
+                        </div>
+                        <div class="activity-value">Ready</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon subscribers">
+                            <i class="bi bi-person-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Analyzed channel for optimization opportunities</div>
+                            <div class="activity-time">5 minutes ago</div>
+                        </div>
+                        <div class="activity-value">4 videos identified</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon engagement">
+                            <i class="bi bi-chat"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Fetched latest video performance data</div>
+                            <div class="activity-time">10 minutes ago</div>
+                        </div>
+                        <div class="activity-value">Updated</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3>YouTube Growth Automation</h3>
+                    <p>Automate your YouTube growth with legitimate strategies that comply with YouTube's policies.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2023 YouTube Growth Automation. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Growth Chart
+        const growthCtx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(growthCtx, {
+            type: 'line',
+            data: {
+                labels: ['Day 1', 'Day 5', 'Day 10', 'Day 15', 'Day 20', 'Day 25', 'Day 30'],
+                datasets: [{
+                    label: 'Views',
+                    data: [1200, 1900, 2500, 3200, 4100, 4800, 5500],
+                    borderColor: '#FF0000',
+                    backgroundColor: 'rgba(255, 0, 0, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Subscribers',
+                    data: [20, 35, 50, 70, 90, 110, 130],
+                    borderColor: '#34A853',
+                    backgroundColor: 'rgba(52, 168, 83, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+        
+        // Toggle automation settings
+        document.querySelectorAll('.form-check-input').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const card = this.closest('.automation-card');
+                const statusBadge = card.querySelector('.automation-status');
+                
+                if (this.checked) {
+                    statusBadge.textContent = 'Active';
+                    statusBadge.classList.remove('status-inactive');
+                    statusBadge.classList.add('status-active');
+                } else {
+                    statusBadge.textContent = 'Inactive';
+                    statusBadge.classList.remove('status-active');
+                    statusBadge.classList.add('status-inactive');
+                }
+            });
+        });
+        
+        // Connect YouTube function
+        function connectYouTube() {
+            // In a real implementation, this would initiate OAuth flow with YouTube
+            alert('In a real implementation, this would connect to your YouTube channel using OAuth. For this demo, we\'ll simulate a successful connection.');
+            
+            // Update UI to show connected state
+            document.querySelector('.connect-card').innerHTML = `
+                <div class="connect-icon text-success">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <h3>Successfully Connected!</h3>
+                <p>Your YouTube channel "Country Rap 80" has been connected to our automation system.</p>
+                <div class="mt-3">
+                    <small class="text-muted">You can now configure automation settings below.</small>
+                </div>
+            `;
+            
+            // Show success message in activity log
+            const activityLog = document.querySelector('.activity-item');
+            activityLog.innerHTML = `
+                <div class="activity-icon subscribers">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">YouTube channel connected successfully</div>
+                    <div class="activity-time">Just now</div>
+                </div>
+                <div class="activity-value">Connected</div>
+            `;
+        }
+        
+        // Connect Twitter function
+        function connectTwitter() {
+            alert('In a real implementation, this would connect to your Twitter account using OAuth. For this demo, we\'ll simulate a successful connection.');
+            
+            // Update UI to show connected state
+            const twitterCard = document.querySelector('.platform-card');
+            const statusBadge = twitterCard.querySelector('.platform-status');
+            const connectButton = twitterCard.querySelector('.btn-twitter');
+            
+            statusBadge.textContent = 'Connected';
+            statusBadge.classList.remove('status-disconnected');
+            statusBadge.classList.add('status-connected');
+            
+            connectButton.textContent = 'Disconnect';
+            connectButton.onclick = disconnectTwitter;
+            
+            // Enable Twitter checkbox in automation settings
+            document.getElementById('twitter-share').disabled = false;
+            document.getElementById('twitter-share').nextElementSibling.classList.remove('text-muted');
+            document.getElementById('twitter-share').nextElementSibling.textContent = 'Twitter';
+            
+            // Add to activity log
+            const activityContainer = document.querySelector('.card-body');
+            const newActivity = document.createElement('div');
+            newActivity.className = 'activity-item';
+            newActivity.innerHTML = `
+                <div class="activity-icon twitter">
+                    <i class="bi bi-twitter"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Twitter account connected successfully</div>
+                    <div class="activity-time">Just now</div>
+                </div>
+                <div class="activity-value">Connected</div>
+            `;
+            activityContainer.insertBefore(newActivity, activityContainer.firstChild);
+        }
+        
+        // Connect Facebook function
+        function connectFacebook() {
+            alert('In a real implementation, this would connect to your Facebook account using OAuth. For this demo, we\'ll simulate a successful connection.');
+            
+            // Update UI to show connected state
+            const facebookCard = document.querySelectorAll('.platform-card')[1];
+            const statusBadge = facebookCard.querySelector('.platform-status');
+            const connectButton = facebookCard.querySelector('.btn-facebook');
+            
+            statusBadge.textContent = 'Connected';
+            statusBadge.classList.remove('status-disconnected');
+            statusBadge.classList.add('status-connected');
+            
+            connectButton.textContent = 'Disconnect';
+            connectButton.onclick = disconnectFacebook;
+            
+            // Enable Facebook checkbox in automation settings
+            document.getElementById('facebook-share').disabled = false;
+            document.getElementById('facebook-share').nextElementSibling.classList.remove('text-muted');
+            document.getElementById('facebook-share').nextElementSibling.textContent = 'Facebook';
+            
+            document.getElementById('facebook-groups').disabled = false;
+            document.getElementById('facebook-groups').nextElementSibling.classList.remove('text-muted');
+            document.getElementById('facebook-groups').nextElementSibling.textContent = 'Facebook Groups';
+            
+            // Add to activity log
+            const activityContainer = document.querySelector('.card-body');
+            const newActivity = document.createElement('div');
+            newActivity.className = 'activity-item';
+            newActivity.innerHTML = `
+                <div class="activity-icon facebook">
+                    <i class="bi bi-facebook"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Facebook account connected successfully</div>
+                    <div class="activity-time">Just now</div>
+                </div>
+                <div class="activity-value">Connected</div>
+            `;
+            activityContainer.insertBefore(newActivity, activityContainer.firstChild);
+        }
+        
+        // Connect Instagram function
+        function connectInstagram() {
+            alert('In a real implementation, this would connect to your Instagram account using OAuth. For this demo, we\'ll simulate a successful connection.');
+            
+            // Update UI to show connected state
+            const instagramCard = document.querySelectorAll('.platform-card')[2];
+            const statusBadge = instagramCard.querySelector('.platform-status');
+            const connectButton = instagramCard.querySelector('.btn-instagram');
+            
+            statusBadge.textContent = 'Connected';
+            statusBadge.classList.remove('status-disconnected');
+            statusBadge.classList.add('status-connected');
+            
+            connectButton.textContent = 'Disconnect';
+            connectButton.onclick = disconnectInstagram;
+            
+            // Enable Instagram checkbox in automation settings
+            document.getElementById('instagram-share').disabled = false;
+            document.getElementById('instagram-share').nextElementSibling.classList.remove('text-muted');
+            document.getElementById('instagram-share').nextElementSibling.textContent = 'Instagram';
+            
+            // Add to activity log
+            const activityContainer = document.querySelector('.card-body');
+            const newActivity = document.createElement('div');
+            newActivity.className = 'activity-item';
+            newActivity.innerHTML = `
+                <div class="activity-icon instagram">
+                    <i class="bi bi-instagram"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Instagram account connected successfully</div>
+                    <div class="activity-time">Just now</div>
+                </div>
+                <div class="activity-value">Connected</div>
+            `;
+            activityContainer.insertBefore(newActivity, activityContainer.firstChild);
+        }
+        
+        // Connect Reddit function
+        function connectReddit() {
+            alert('In a real implementation, this would connect to your Reddit account using OAuth. For this demo, we\'ll simulate a successful connection.');
+            
+            // Update UI to show connected state
+            const redditCard = document.querySelectorAll('.platform-card')[3];
+            const statusBadge = redditCard.querySelector('.platform-status');
+            const connectButton = redditCard.querySelector('.btn-reddit');
+            
+            statusBadge.textContent = 'Connected';
+            statusBadge.classList.remove('status-disconnected');
+            statusBadge.classList.add('status-connected');
+            
+            connectButton.textContent = 'Disconnect';
+            connectButton.onclick = disconnectReddit;
+            
+            // Enable Reddit checkbox in automation settings
+            document.getElementById('reddit-engagement').disabled = false;
+            document.getElementById('reddit-engagement').nextElementSibling.classList.remove('text-muted');
+            document.getElementById('reddit-engagement').nextElementSibling.textContent = 'Reddit';
+            
+            // Add to activity log
+            const activityContainer = document.querySelector('.card-body');
+            const newActivity = document.createElement('div');
+            newActivity.className = 'activity-item';
+            newActivity.innerHTML = `
+                <div class="activity-icon reddit">
+                    <i class="bi bi-reddit"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Reddit account connected successfully</div>
+                    <div class="activity-time">Just now</div>
+                </div>
+                <div class="activity-value">Connected</div>
+            `;
+            activityContainer.insertBefore(newActivity, activityContainer.firstChild);
+        }
+        
+        // Disconnect functions (for demo purposes)
+        function disconnectTwitter() {
+            const twitterCard = document.querySelector('.platform-card');
+            const statusBadge = twitterCard.querySelector('.platform-status');
+            const connectButton = twitterCard.querySelector('.btn-twitter');
+            
+            statusBadge.textContent = 'Disconnected';
+            statusBadge.classList.remove('status-connected');
+            statusBadge.classList.add('status-disconnected');
+            
+            connectButton.textContent = 'Connect';
+            connectButton.onclick = connectTwitter;
+            
+            // Disable Twitter checkbox in automation settings
+            document.getElementById('twitter-share').disabled = true;
+            document.getElementById('twitter-share').nextElementSibling.classList.add('text-muted');
+            document.getElementById('twitter-share').nextElementSibling.textContent = 'Twitter (Not connected)';
+        }
+        
+        function disconnectFacebook() {
+            const facebookCard = document.querySelectorAll('.platform-card')[1];
+            const statusBadge = facebookCard.querySelector('.platform-status');
+            const connectButton = facebookCard.querySelector('.btn-facebook');
+            
+            statusBadge.textContent = 'Disconnected';
+            statusBadge.classList.remove('status-connected');
+            statusBadge.classList.add('status-disconnected');
+            
+            connectButton.textContent = 'Connect';
+            connectButton.onclick = connectFacebook;
+            
+            // Disable Facebook checkbox in automation settings
+            document.getElementById('facebook-share').disabled = true;
+            document.getElementById('facebook-share').nextElementSibling.classList.add('text-muted');
+            document.getElementById('facebook-share').nextElementSibling.textContent = 'Facebook (Not connected)';
+            
+            document.getElementById('facebook-groups').disabled = true;
+            document.getElementById('facebook-groups').nextElementSibling.classList.add('text-muted');
+            document.getElementById('facebook-groups').nextElementSibling.textContent = 'Facebook Groups (Not connected)';
+        }
+        
+        function disconnectInstagram() {
+            const instagramCard = document.querySelectorAll('.platform-card')[2];
+            const statusBadge = instagramCard.querySelector('.platform-status');
+            const connectButton = instagramCard.querySelector('.btn-instagram');
+            
+            statusBadge.textContent = 'Disconnected';
+            statusBadge.classList.remove('status-connected');
+            statusBadge.classList.add('status-disconnected');
+            
+            connectButton.textContent = 'Connect';
+            connectButton.onclick = connectInstagram;
+            
+            // Disable Instagram checkbox in automation settings
+            document.getElementById('instagram-share').disabled = true;
+            document.getElementById('instagram-share').nextElementSibling.classList.add('text-muted');
+            document.getElementById('instagram-share').nextElementSibling.textContent = 'Instagram (Not connected)';
+        }
+        
+        function disconnectReddit() {
+            const redditCard = document.querySelectorAll('.platform-card')[3];
+            const statusBadge = redditCard.querySelector('.platform-status');
+            const connectButton = redditCard.querySelector('.btn-reddit');
+            
+            statusBadge.textContent = 'Disconnected';
+            statusBadge.classList.remove('status-connected');
+            statusBadge.classList.add('status-disconnected');
+            
+            connectButton.textContent = 'Connect';
+            connectButton.onclick = connectReddit;
+            
+            // Disable Reddit checkbox in automation settings
+            document.getElementById('reddit-engagement').disabled = true;
+            document.getElementById('reddit-engagement').nextElementSibling.classList.add('text-muted');
+            document.getElementById('reddit-engagement').nextElementSibling.textContent = 'Reddit (Not connected)';
+        }
+    </script>
+</body>
+</html>
